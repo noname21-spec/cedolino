@@ -1,7 +1,7 @@
 /* Temi di Labas: gli stessi stili dell'app Labas (anni '70, Y2K, Aero, Mountain Lion), da scegliere nelle impostazioni.
    Va caricato nel <head> SENZA defer, così il tema si applica prima che la pagina si disegni. */
 (function () {
-  var D = document.documentElement, me = document.currentScript, APP = (me && me.dataset.app) || 'app';
+  var D = document.documentElement, me = document.currentScript, APP = (me && me.dataset && me.dataset.app) || window.LABT_APP || 'app';
   var KEY = 'labas-tema-' + APP;
   var T = [
     ['orig', 'Originale', '', []],
