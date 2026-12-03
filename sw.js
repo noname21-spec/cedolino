@@ -1,6 +1,6 @@
 /* Cedolino service worker: offline, aggiornamenti, condivisione di file */
-const VERSION = 'cedolino-v25';
-const CORE = ['./', './index.html', './styles.css', './engine.js', './app.js', './manifest.webmanifest', './temi/labas-temi.css', './temi/labas-temi.js', './icons/icon.svg?v=2', './icons/icon-192.png?v=2', './icons/icon-512.png?v=2', './icons/maskable-512.png?v=2', './icons/apple-touch-180.png?v=2'];
+const VERSION = 'cedolino-v26';
+const CORE = ['./', './index.html', './styles.css', './engine.js', './app.js', './manifest.webmanifest', './temi/labas-temi.css', './temi/labas-temi.js', './temi/labas-icone.js', './icons/icon.svg?v=2', './icons/icon-192.png?v=2', './icons/icon-512.png?v=2', './icons/maskable-512.png?v=2', './icons/apple-touch-180.png?v=2'];
 const CDN = ['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'];
 const LIBS = 'cedolino-libs-v1', SHARE = 'cedolino-share';
 
@@ -13,13 +13,14 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keep = [VERSION, LIBS, SHARE];
-    await Promise.all((await caches.keys()).filter((k) => !keep.includes(k)).map((k) => caches.delete(k)));
+    await Promise.all((await caches.keys()).filter((k) => /^cedolino/.test(k) && !keep.includes(k)).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });
 self.addEventListener('message', (e) => { if (e.data === 'SKIP_WAITING') self.skipWaiting(); });
 
 self.addEventListener('fetch', (e) => {
+  if (labIconaManifest(e, 'ced', 'temi/icone/')) return;
   const req = e.request; const url = new URL(req.url);
   // file condivisi da altre app (menu Condividi di Android)
   if (req.method === 'POST' && url.pathname.endsWith('/share-target')) {
@@ -62,3 +63,8 @@ self.addEventListener('notificationclick', (e) => {
     await self.clients.openWindow(url);
   })());
 });
+/* icona scelta nell'app: il manifest usa l'icona del tema (vedi temi/labas-icone.js) */
+function labIconaManifest(e,app,base){var u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||!/manifest\.webmanifest$/.test(u.pathname))return false;
+e.respondWith(caches.open("icona-scelta").then(function(c){return c.match("./__icona-"+app)}).then(function(r){return r?r.text():""}).catch(function(){return ""}).then(function(id){
+return fetch(e.request).catch(function(){return caches.match(e.request,{ignoreSearch:true})}).then(function(res){if(!id||id==="orig"||!res||!res.ok)return res;
+return res.clone().json().then(function(m){(m.icons||[]).forEach(function(i){var s=parseInt(i.sizes,10)||512;i.src=base+id+"-"+(s<=192?192:512)+".png";i.type="image/png"});return new Response(JSON.stringify(m),{headers:{"content-type":"application/manifest+json"}})}).catch(function(){return res})})}));return true}
