@@ -6,7 +6,7 @@
   var KEY = 'labas-icona-' + APP;
   var L = [['orig', 'Originale'], ['flower', 'Flower power'], ['sunset', "Tramonto '70"], ['psy', 'Psichedelico'], ['disco', 'Disco'], ['avocado', 'Avocado e senape'],
     ['trispalve', 'Trispalvė'], ['ambra', 'Ambra baltica'], ['inverno', 'Inverno a Vilnius'], ['pop', 'Pop art'], ['sorbetto', 'Sorbetto'], ['tiedye', 'Tie-dye'],
-    ['y2k', 'Y2K'], ['aero', 'Aero'], ['mac', 'Mountain Lion']];
+    ['y2k', 'Y2K'], ['aero', 'Aero'], ['mac', 'Mountain Lion'], ['sequoia', 'Sequoia']];
   function cur() { var v = 'orig'; try { v = localStorage.getItem(KEY) || 'orig'; } catch (e) {} return L.some(function (x) { return x[0] === v; }) ? v : 'orig'; }
   var orig = {};
   function links() { return [].slice.call(document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]')); }

@@ -1,4 +1,4 @@
-/* Temi di Labas: gli stessi stili dell'app Labas (anni '70, Y2K, Aero, Mountain Lion), da scegliere nelle impostazioni.
+/* Temi di Labas: gli stessi stili dell'app Labas (anni '70, Y2K, Aero, Mountain Lion, Sequoia), da scegliere nelle impostazioni.
    Va caricato nel <head> SENZA defer, così il tema si applica prima che la pagina si disegni. */
 (function () {
   var D = document.documentElement, me = document.currentScript, APP = (me && me.dataset && me.dataset.app) || window.LABT_APP || 'app';
@@ -18,7 +18,8 @@
     ['tiedye', 'Tie-dye', 's70', ['#ff5fa2', '#ffb000', '#ffe14d', '#00c2a8']],
     ['y2k', 'Y2K', 'y2k', ['#ff2fa8', '#00b4ff', '#c6ff1a', '#9b5cff']],
     ['aero', 'Aero', 'aero', ['#1f8fff', '#2fc46a', '#ffd34d', '#35d6ff']],
-    ['mac', 'Mountain Lion', 'mac', ['#2f7ef0', '#fc605c', '#fdbc40', '#34c84a']]
+    ['mac', 'Mountain Lion', 'mac', ['#2f7ef0', '#fc605c', '#fdbc40', '#34c84a']],
+    ['sequoia', 'Sequoia', 'sequoia', ['#1f6f9b', '#3fd6a8', '#6a7cff', '#0a84ff']]
   ];
   var byId = {}; T.forEach(function (t) { byId[t[0]] = t; });
   function fam(id) { return (byId[id] || T[0])[2]; }
@@ -77,6 +78,7 @@
     y2k: { t: 'Benvenuto nel 2000', s: ['Cambio i caratteri…', 'Lucido il cromo…', 'Accendo le stelline…'] },
     aero: { t: 'Benvenuto', s: ['Riempio il cielo…', 'Soffio le bolle…', 'Lucido il vetro…'] },
     mac: { t: 'Benvenuto su Mountain Lion', s: ['Stiro il lino…', 'Accendo la galassia…', 'Lucido i semafori…'] },
+    sequoia: { t: 'Benvenuto su Sequoia', s: ['Dipingo i nastri…', 'Sistemo i widget…', 'Arrotondo gli angoli…'] },
     '': { t: 'Grafica originale', s: ['Rimetto tutto a posto…', 'Sistemo i colori…', 'Quasi fatto…'] }
   };
   var ICON = {
@@ -86,7 +88,8 @@
     mac: '<svg viewBox="-50 -50 100 100">' + ['#ff3b30', '#ff9500', '#ffcc00', '#34c759', '#00c7be', '#007aff', '#5856d6', '#ff2d55'].map(function (c, i) { var a = i * Math.PI / 4, b = (i + 1) * Math.PI / 4; return '<path d="M0 0L' + (46 * Math.cos(a)).toFixed(1) + ' ' + (46 * Math.sin(a)).toFixed(1) + 'A46 46 0 0 1 ' + (46 * Math.cos(b)).toFixed(1) + ' ' + (46 * Math.sin(b)).toFixed(1) + 'Z" fill="' + c + '"/>'; }).join('') + '<ellipse cx="0" cy="-22" rx="30" ry="18" fill="rgba(255,255,255,.45)"/></svg>',
     '': '<svg viewBox="-50 -50 100 100"><circle r="36" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="8"/><path d="M0-36A36 36 0 0 1 36 0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>'
   };
-  var FONTS = { s70: ['400 20px Shrikhand', '700 20px Corben', '500 16px "DM Sans"'], y2k: ['800 20px Unbounded', '500 16px Sora'], aero: ['800 20px Nunito', '500 16px Nunito'], mac: [], '': [] };
+  ICON.sequoia = '<svg viewBox="-50 -50 100 100"><defs><linearGradient id="ltq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd3ff"/><stop offset="1" stop-color="#1c8a6a"/></linearGradient></defs><rect x="-44" y="-44" width="88" height="88" rx="22" fill="url(#ltq)"/>' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (r) { return '<ellipse cx="0" cy="-17" rx="6.5" ry="12" fill="#fff" transform="rotate(' + r + ')"/>'; }).join('') + '<circle r="9" fill="#ffd60a"/></svg>';
+  var FONTS = { sequoia: [], s70: ['400 20px Shrikhand', '700 20px Corben', '500 16px "DM Sans"'], y2k: ['800 20px Unbounded', '500 16px Sora'], aero: ['800 20px Nunito', '500 16px Nunito'], mac: [], '': [] };
   var busy = false;
   function calm() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
   function choose(id) {
