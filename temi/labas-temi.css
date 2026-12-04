@@ -257,4 +257,10 @@ html:not([data-tema="chiaro"])[data-labf=aero] .toast{background:linear-gradient
 html:not([data-tema="chiaro"])[data-labf=mac] .toast{background:linear-gradient(180deg,#4a4a4e,#323236)!important;color:#f2f2f5!important;border-color:rgba(255,255,255,.18)!important}
 /* il bottone «Accedi con Google» resta bianco come vuole Google, in ogni tema */
 html[data-labf] body .btn.google:not(#lt-z){background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0!important;text-shadow:none!important;box-shadow:0 1px 2px rgba(0,0,0,.12)!important}
+/* barra di caricamento di Mountain Lion: binario grigio incavato e riempimento acqua a strisce che scorrono, con le estremità arrotondate */
+#lt-morph.f-mac .lt-bar{position:relative;display:block!important;width:230px!important;height:14px!important;padding:0!important;margin-left:auto;margin-right:auto;border:1px solid rgba(8,8,30,.6)!important;border-radius:8px!important;overflow:hidden;background:linear-gradient(180deg,#a3a8b4 0%,#d6d9e0 50%,#eceef2 100%)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.22)!important}
+#lt-morph.f-mac .lt-bar i{display:none!important}
+#lt-morph.f-mac .lt-bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0) * 100%);border-radius:7px;transition:width .18s linear;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.34) 0 7px,rgba(255,255,255,0) 7px 14px),linear-gradient(180deg,#d2eaff 0%,#86c2fd 40%,#3a8ff5 52%,#4f9ff9 78%,#93cbff 100%);background-size:19.8px 100%,100% 100%;box-shadow:inset 0 0 0 1px rgba(20,70,170,.5),inset 0 1px 0 rgba(255,255,255,.65);animation:ltpole .55s linear infinite}
+@keyframes ltpole{to{background-position:19.8px 0,0 0}}
+@media (prefers-reduced-motion:reduce){#lt-morph.f-mac .lt-bar::before{animation:none}}
 /* --- Correzioni (fine) --- */

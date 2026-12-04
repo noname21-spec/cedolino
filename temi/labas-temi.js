@@ -107,6 +107,7 @@
     var fp = Promise.all((FONTS[to] || []).map(function (f) { try { return document.fonts.load(f); } catch (e) { return Promise.resolve(); } }));
     var tick = setInterval(function () {
       if (k < bars.length) bars[k].className = 'f';
+      if (k < bars.length) bars[k].parentNode.style.setProperty('--p', ((k + 1) / bars.length).toFixed(3));
       if (k === 4) st.textContent = o.s[1];
       if (k === 6) { apply(id); refresh(); }
       if (k === 8) st.textContent = o.s[2];
