@@ -248,3 +248,13 @@ html:not([data-tema="chiaro"])[data-labf=sequoia] .toast{background:rgba(50,50,5
 #lt-morph.f-sequoia .lt-bar i.f{background:#fff}
 @keyframes ltpulse{50%{transform:scale(.92)}}
 /* --- Sequoia (fine) --- */
+/* --- Correzioni (inizio) --- */
+/* Correzioni di design dei temi: tema scuro di Aero e Mountain Lion, contrasti, eccezioni */
+html:not([data-tema="chiaro"])[data-labf=aero] .seg{border-color:#5b6b7c!important;background:linear-gradient(180deg,#3a4250 0 45%,#2a303a 50%,#232830)!important}
+html:not([data-tema="chiaro"])[data-labf=aero] .seg button:not(.on){color:#cfe3f5!important}
+html:not([data-tema="chiaro"])[data-labf=aero] .seg button.on,html:not([data-tema="chiaro"])[data-labf=aero] .chip.on{background:linear-gradient(180deg,#3a74b0 0 45%,#1d4f86 50%,#2a63a0 100%)!important;color:#fff!important;border-color:#7fc3ff!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)!important}
+html:not([data-tema="chiaro"])[data-labf=aero] .toast{background:linear-gradient(180deg,#2c3a4c,#1d2734)!important;color:#eaf5ff!important;border-color:#4f6f92!important}
+html:not([data-tema="chiaro"])[data-labf=mac] .toast{background:linear-gradient(180deg,#4a4a4e,#323236)!important;color:#f2f2f5!important;border-color:rgba(255,255,255,.18)!important}
+/* il bottone «Accedi con Google» resta bianco come vuole Google, in ogni tema */
+html[data-labf] body .btn.google:not(#lt-z){background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0!important;text-shadow:none!important;box-shadow:0 1px 2px rgba(0,0,0,.12)!important}
+/* --- Correzioni (fine) --- */

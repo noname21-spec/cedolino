@@ -119,8 +119,8 @@ html[data-vetro="0"] .tile{background:var(--card-solid)}
 .field>span{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
 .field .hint{display:block;font-size:12.5px;color:var(--faint);margin-top:5px;font-weight:400}
 .inp,select.inp,textarea.inp{width:100%;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 13px;font-size:16px;outline:none;min-height:48px;appearance:none;-webkit-appearance:none}
-html[data-vetro="0"] .inp{background:var(--card-solid)}
-html[data-tema="chiaro"] .inp{background:#fff}
+html[data-vetro="0"] .inp{background-color:var(--card-solid)}
+html[data-tema="chiaro"] .inp{background-color:#fff}
 select.inp{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
 select.inp option{background:var(--sheet);color:var(--text)}
 .inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
